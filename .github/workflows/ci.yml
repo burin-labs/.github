@@ -24,7 +24,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install the Smart Ship runtime
-        uses: burin-labs/harn/.github/actions/setup-harn@2be559c93c3cab6b38bf720b1f671505769ade4b # supports compressed release archives
+        uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46 # supports compressed release archives
         with:
           version: "0.10.200"
       - name: Check and test the landing gate
@@ -63,7 +63,7 @@ jobs:
           harn test scripts/review-dispatch
           bash .github/actions/local-workflow-checks/run_test.sh
       - name: Set up the runtime evidence consumer's Harn version
-        uses: burin-labs/harn/.github/actions/setup-harn@2be559c93c3cab6b38bf720b1f671505769ade4b
+        uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46
         with:
           version: "0.10.177"
       - name: Test runtime evidence on the consumer runtime
@@ -74,7 +74,7 @@ jobs:
           harn check scripts/consumer-pins/cli.harn
           harn test scripts/consumer-pins
       - name: Set up the CI job proof runtime
-        uses: burin-labs/harn/.github/actions/setup-harn@2be559c93c3cab6b38bf720b1f671505769ade4b
+        uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46
         with:
           version: "0.10.159"
       - name: Test CI job proof reuse
@@ -177,7 +177,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: burin-labs/harn/.github/actions/setup-harn@2be559c93c3cab6b38bf720b1f671505769ade4b
+      - uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46
         with:
           version: "0.10.192"
       - name: Exercise the release asset action
@@ -232,7 +232,7 @@ jobs:
           baseline-sha: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha || '' }}
           github-token: ${{ github.token }}
       - name: Markdown lint
-        uses: DavidAnson/markdownlint-cli2-action@21c1be1b93ad9ed58fa840aacc3f279cde2a72ff # v24.2.0
+        uses: DavidAnson/markdownlint-cli2-action@3ce8f712b5d8f31acd8e201be6d97e3d2bb23eb7 # v25.1.0
         with:
           globs: "**/*.md"
       - name: Test graph-derived Rust impact planning
@@ -271,7 +271,7 @@ jobs:
           ruby .github/workflows/runner-availability_test.rb
           ruby scripts/reusable_pin_drift_test.rb
       - name: Set up checker test runtime
-        uses: burin-labs/harn/.github/actions/setup-harn@2be559c93c3cab6b38bf720b1f671505769ade4b
+        uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46
         with:
           version: "0.10.170"
       - name: Test Dependabot configuration owner
