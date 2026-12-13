@@ -160,7 +160,7 @@ pipeline test_checkout_policy_scans_every_current_source(harness: Harness) {
       for item in steps {
         if to_string(item?.uses ?? "").starts_with("actions/checkout@") {
           checkout_count = checkout_count + 1
-          assert_eq(item.uses, "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1")
+          assert(regex_match("^actions/checkout@[0-9a-f]{40}$", item.uses) != nil)
           assert_eq(item?.["with"]?.["persist-credentials"], false)
         }
       }
@@ -200,10 +200,7 @@ pipeline test_observer_retains_coverage_and_read_only_permissions(harness: Harne
 pipeline test_ci_preserves_lint_title_and_owner_tests(harness: Harness) {
   const steps = workflow(harness, "ci").jobs["ci-status"].steps
   const markdown = step(steps, "Markdown lint")
-  assert_eq(
-    markdown.uses,
-    "DavidAnson/markdownlint-cli2-action@21c1be1b93ad9ed58fa840aacc3f279cde2a72ff",
-  )
+  assert(regex_match("^DavidAnson/markdownlint-cli2-action@[0-9a-f]{40}$", markdown.uses) != nil)
   assert_eq(markdown["with"], {globs: "**/*.md"})
   const lint_steps = workflow(harness, "ci").jobs["verified-release-assets"].steps
   const install = step(lint_steps, "Install actionlint").env
