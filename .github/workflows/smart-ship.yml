@@ -10,9 +10,13 @@ on:
   workflow_call:
     inputs:
       runs-on:
-        description: Linux runner label, or JSON list of labels; looks require util-linux flock and readable /proc/self.
+        description: >-
+          Linux runner label, or JSON list of labels; looks require util-linux
+          flock and readable /proc/self. The default single-CPU ubuntu-slim
+          caps a job at 15 minutes, so a repairing look on it moves to
+          ubuntu-24.04.
         type: string
-        default: '"ubuntu-24.04"'
+        default: '"ubuntu-slim"'
       repair:
         description: >-
           Let a blocked pull request get one bounded repair agent. Off unless a
@@ -44,8 +48,7 @@ permissions:
 jobs:
   sweep:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && github.event.inputs.pr == '')
-    # The caller's runner, so a caller on a cheaper or owned pool keeps its
-    # scheduled sweeps there too.
+    # The caller's runner, so a caller on a cheaper pool keeps its sweeps there too.
     runs-on: ${{ fromJSON(inputs.runs-on) }}
     timeout-minutes: 5
     outputs:
@@ -97,7 +100,8 @@ jobs:
       group: smart-ship-${{ github.repository }}-pr-${{ matrix.pr }}
       cancel-in-progress: false
     environment: ${{ github.event_name != 'pull_request_review' && inputs.repair-environment || '' }}
-    runs-on: ${{ fromJSON(inputs.runs-on) }}
+    # A repair can outlast ubuntu-slim's 15-minute job cap; only the default moves.
+    runs-on: ${{ inputs.repair && inputs.runs-on == '"ubuntu-slim"' && 'ubuntu-24.04' || fromJSON(inputs.runs-on) }}
     timeout-minutes: 45
     steps:
       - name: Mint the release app token

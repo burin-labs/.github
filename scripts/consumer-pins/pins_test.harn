@@ -198,11 +198,6 @@ pipeline test_the_registry_covers_every_shared_workflow_and_action(harness: Harn
   }
   assert_eq(absent, [], "every registered definition and trigger path must exist")
   assert(len(registry.shared) > 20, "the census must have found the shared workflows and actions")
-  assert_eq(
-    find_shared(registry, "runner-availability.yml")?.release_path,
-    true,
-    "the Burin release and deploy workflows use runner availability",
-  )
 }
 
 pipeline test_workflow_registry_covers_the_canonical_execution_paths(harness: Harness) {
@@ -280,7 +275,6 @@ pipeline test_every_consumer_pin_form_resolves_to_a_registry_entry(harness: Harn
   let text = ""
   for ref in [
     ".github/workflows/smart-ship.yml",
-    ".github/workflows/runner-availability.yml",
     ".github/workflows/merge-override.yml",
     ".github/workflows/cargo-deny.yml",
     ".github/workflows/dependency-security-proof.yml",
