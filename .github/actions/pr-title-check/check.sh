@@ -18,7 +18,7 @@ if [[ -z "${PR_NUMBER:-}" ]]; then
   exit 0
 fi
 
-pr_json="$(gh pr view "$PR_NUMBER" -R "$REPO" --json title,body,isDraft)"
+pr_json="$(gh pr view "$PR_NUMBER" -R "$REPO" --json title,body,isDraft,author)"
 title="$(jq -r '.title' <<<"$pr_json")"
 body="$(jq -r '.body' <<<"$pr_json")"
 is_draft="$(jq -r '.isDraft' <<<"$pr_json")"
@@ -28,16 +28,18 @@ if [[ "$is_draft" == "true" ]] && [[ "$title" == WIP\ \(recovered\):* ]]; then
   exit 0
 fi
 
-# Two title shapes are load-bearing for automation outside this check's
-# control and must never be blocked by it:
-#   - `Release vX.Y.Z` is matched verbatim by release-tagging workflows
-#     (for example harn's publish-release.yml) before they tag and publish.
-#   - Dependabot always opens PRs with a conventional-commit title
-#     (`chore(deps...): ...` / `build(deps...): ...`, case-insensitive on the
-#     leading word), and does not read repository-specific title rules.
-if [[ "$title" =~ ^Release\ v[0-9]+\.[0-9]+\.[0-9]+$ ]] \
-  || [[ "$title" =~ ^[Cc]hore\(deps(-dev)?[^\)]*\): ]] \
-  || [[ "$title" =~ ^[Bb]uild\(deps(-dev)?[^\)]*\): ]]; then
+# Dependabot writes its own titles and bodies and reads no repository title
+# rules. Its title shape follows each repository's commit-message settings
+# (plain `Bump ...` without a prefix), so exempt it by bot identity, not title.
+if [[ "$(jq -r '(.author.is_bot == true and .author.login == "app/dependabot")' <<<"$pr_json")" == "true" ]]; then
+  echo "Dependabot pull request, skipping title/body shape check: ${title}"
+  exit 0
+fi
+
+# `Release vX.Y.Z` is matched verbatim by release-tagging workflows (for
+# example harn's publish-release.yml) before they tag and publish, so this
+# check must never block it.
+if [[ "$title" =~ ^Release\ v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
   echo "Exempt automation title, skipping title/body shape check: ${title}"
   exit 0
 fi
