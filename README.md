@@ -166,9 +166,6 @@ the lookup reason and read count.
 
 ## Reusable workflows
 
-- `.github/workflows/runner-availability.yml` detects idle self-hosted Linux,
-  macOS, and Windows runners and falls back to GitHub-hosted runners when the
-  pool is busy, unavailable, or inaccessible from a fork/dependabot run.
 - `.github/workflows/harn-package.yml` checks out a Harn package, installs its
   exact `.harn-version`, runs the Harn-owned package contract, and uploads the
   structured receipts.
@@ -238,16 +235,6 @@ Call it as a dependent job in a release workflow where one exists, so an
 unregistered release fails the release run. The token it mints can dispatch the
 reconciler and read the resulting run; it cannot write the index, which stays
 with the reconciler in the repository that owns it.
-
-## Self-hosted runner health
-
-`.github/runner-fleet.json` is the typed inventory of Burin Labs-owned runners.
-The hourly `Self-hosted runner health` workflow takes two read-only GitHub
-snapshots one minute apart and fails only when the same expected runner remains
-missing or offline in both. Exact names exclude Blacksmith's short-lived runner
-registrations. The workflow uploads a compact seven-day report and never
-restarts a host; machine-local remediation remains an explicit idle-only
-operation.
 
 ## Dependabot alert waivers
 

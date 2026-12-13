@@ -268,7 +268,6 @@ jobs:
           harn test scripts/ci-latency
           ruby .github/actions/check-commit-signatures/check_commit_signatures_test.rb
           ruby .github/workflows/harn-package_test.rb
-          ruby .github/workflows/runner-availability_test.rb
           ruby scripts/reusable_pin_drift_test.rb
       - name: Set up checker test runtime
         uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46
@@ -306,8 +305,6 @@ jobs:
           bash -n .github/actions/check-dependabot-config/run.sh
           bash -n .github/actions/dependabot-waiver-audit/run.sh
           bash -n .github/actions/ci-job-proof/run.sh
-          bash -n scripts/ci-routing.sh
-          bash -n scripts/runner-fleet-health.sh
           bash -n scripts/reusable-pin-drift.sh
           bash -n scripts/release-promotion/run.sh
           bash -n .github/actions/validate-candidate-manifest/run.sh

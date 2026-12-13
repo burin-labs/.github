@@ -62,12 +62,6 @@
     },
     {
       "kind": "workflow",
-      "name": "runner-availability.yml",
-      "paths": [".github/workflows/runner-availability.yml"],
-      "release_path": true
-    },
-    {
-      "kind": "workflow",
       "name": "smart-ship.yml",
       "paths": [".github/workflows/smart-ship.yml", "scripts/smart-ship/", "scripts/ci-job-proof/"],
       "release_path": false
