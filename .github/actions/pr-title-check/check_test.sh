@@ -18,13 +18,16 @@ export PATH
 failures=0
 pass_count=0
 
-# run_case <name> <expected exit> <title> <isDraft> <body> [PR_NUMBER override]
+# run_case <name> <expected exit> <title> <isDraft> <body> [PR_NUMBER override] [suggestions] [author login] [author is_bot]
 run_case() {
   local name="$1" expected="$2" title="$3" draft="$4" body="$5"
   local pr_number="${6-42}"
   local area_suggestions="${7-}"
+  local author="${8-burin-labs-agent}"
+  local is_bot="${9-false}"
   STUB_PR_JSON="$(jq -n --arg t "$title" --arg b "$body" --argjson d "$draft" \
-    '{title:$t, body:$b, isDraft:$d}')"
+    --arg a "$author" --argjson bot "$is_bot" \
+    '{title:$t, body:$b, isDraft:$d, author:{login:$a, is_bot:$bot}}')"
   export STUB_PR_JSON
   local out status
   out="$(REPO=burin-labs/example PR_NUMBER="$pr_number" AREAS='CI|Actions|Docs|Harn bridge' AREA_SUGGESTIONS="$area_suggestions" \
@@ -64,8 +67,11 @@ run_case "repository suggestion still fails" 1 '[Build] Fix the flaky release ru
 run_case "lowercase first word fails" 1 '[CI] fix the flaky release runner probe' false "$good_body"
 run_case "trailing period fails" 1 '[CI] Fix the flaky release runner probe.' false "$good_body"
 run_case "release title is exempt" 0 'Release v0.10.126' false ''
-run_case "dependabot chore title is exempt" 0 'chore(deps): bump actions/checkout from 4 to 5' false ''
-run_case "dependabot build title is exempt" 0 'build(deps-dev): bump eslint from 9 to 10' false ''
+run_case "dependabot default title is exempt" 0 'Bump the cargo group across 1 directory with 50 updates' false '' 42 '' app/dependabot true
+run_case "dependabot conventional title is exempt" 0 'chore(deps): bump actions/checkout from 4 to 5' false '' 42 '' app/dependabot true
+# The exemption follows the bot identity, so a person cannot borrow its title shape.
+run_case "human conventional deps title fails" 1 'chore(deps): bump actions/checkout from 4 to 5' false "$good_body"
+run_case "non-bot account named like the bot fails" 1 'Bump the cargo group across 1 directory with 50 updates' false "$good_body" 42 '' app/dependabot false
 run_case "recovered WIP draft is exempt" 0 'WIP (recovered): whatever' true ''
 run_case "empty body fails" 1 '[CI] Fix the flaky release runner probe' false ''
 
