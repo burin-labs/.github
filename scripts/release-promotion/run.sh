@@ -2,6 +2,7 @@
 # Dispatch the promotion entrypoint inside Harn's sandbox. Everything the step
 # does after installing Harn lives in cli.harn.
 set -euo pipefail
+export RUNNER_ENVIRONMENT="${RUNNER_ENVIRONMENT:-}"
 
 readonly package_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 readonly workspace="${GITHUB_WORKSPACE:?GITHUB_WORKSPACE is required}"
@@ -28,6 +29,7 @@ export PROMOTE_EXPECTED_MANIFEST_DIGEST="${PROMOTE_EXPECTED_MANIFEST_DIGEST:-}"
 harn run \
   --standalone \
   --allow-process-network \
+  --grant runner_environment=env:RUNNER_ENVIRONMENT,expose=RUNNER_ENVIRONMENT \
   --grant gh_token=env:GH_TOKEN,expose=GH_TOKEN \
   --grant mode=env:PROMOTE_MODE,expose=PROMOTE_MODE \
   --grant repository=env:PROMOTE_REPOSITORY,expose=PROMOTE_REPOSITORY \

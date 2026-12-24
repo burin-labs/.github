@@ -1,5 +1,6 @@
 import { write_json } from "std/fs"
 import { gha_write_output } from "std/gha"
+import { runner_egress } from "../runner-egress.harn"
 import { collect, parse_queries } from "./collector.harn"
 import { live_source } from "./live.harn"
 
@@ -12,7 +13,9 @@ fn required_env(env: HarnessEnv, name: string) -> string {
 }
 
 fn main(harness: Harness) {
-  harness.net.egress_policy({default: "allow", block_private: "private"})
+  harness.net.egress_policy(
+    runner_egress(harness.env.get("RUNNER_ENVIRONMENT"), {default: "allow"}),
+  )
   const output = required_env(harness.env, "CI_RUNTIME_OUTPUT")
   const report = collect(
     live_source(harness.net, harness.tools, harness.fs, required_env(harness.env, "GH_TOKEN")),

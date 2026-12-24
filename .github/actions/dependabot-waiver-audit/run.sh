@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export RUNNER_ENVIRONMENT="${RUNNER_ENVIRONMENT:-}"
 readonly package_root="$(cd "${GITHUB_ACTION_PATH:?}/../../.." && pwd)"
 readonly workspace="${GITHUB_WORKSPACE:?}"
 readonly output="${GITHUB_OUTPUT:?}"
@@ -16,6 +17,7 @@ if GITHUB_OUTPUT="$staged/output" GITHUB_STEP_SUMMARY="$staged/summary" \
   DEPENDABOT_WAIVER_REPORT="$staged/report.json" harn run \
   --standalone \
   --allow-process-network \
+  --grant runner_environment=env:RUNNER_ENVIRONMENT,expose=RUNNER_ENVIRONMENT \
   --grant token=env:GH_TOKEN,expose=GH_TOKEN \
   --grant repository=env:GITHUB_REPOSITORY,expose=GITHUB_REPOSITORY \
   --grant report=env:DEPENDABOT_WAIVER_REPORT,expose=DEPENDABOT_WAIVER_REPORT \

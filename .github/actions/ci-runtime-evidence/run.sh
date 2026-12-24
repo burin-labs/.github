@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export RUNNER_ENVIRONMENT="${RUNNER_ENVIRONMENT:-}"
 
 readonly package_root="$(cd "${GITHUB_ACTION_PATH:?GITHUB_ACTION_PATH is required}/../../.." && pwd)"
 readonly workspace="${GITHUB_WORKSPACE:?GITHUB_WORKSPACE is required}"
@@ -16,6 +17,7 @@ trap 'rm -f -- "$staged_output"' EXIT
 GITHUB_OUTPUT="$staged_output" harn run \
   --standalone \
   --allow-process-network \
+  --grant runner_environment=env:RUNNER_ENVIRONMENT,expose=RUNNER_ENVIRONMENT \
   --grant gh_token=env:GH_TOKEN,expose=GH_TOKEN \
   --grant repository=env:CI_RUNTIME_REPOSITORY,expose=CI_RUNTIME_REPOSITORY \
   --grant workflow=env:CI_RUNTIME_WORKFLOW,expose=CI_RUNTIME_WORKFLOW \

@@ -1,5 +1,6 @@
 import { write_json } from "std/fs"
 import { gha_write_output } from "std/gha"
+import { runner_egress } from "../runner-egress.harn"
 import { resolve_cache } from "./cache_cli.harn"
 import {
   JobIdentity,
@@ -133,7 +134,9 @@ fn resolve(harness: Harness, wanted: list<JobIdentity>, universe: ProofUniverse?
 }
 
 fn main(harness: Harness) {
-  harness.net.egress_policy({default: "allow", block_private: "private"})
+  harness.net.egress_policy(
+    runner_egress(harness.env.get("RUNNER_ENVIRONMENT"), {default: "allow"}),
+  )
   resolve_cache(harness)
   output(harness, "reused", "[]")
   let decision: Decision = {

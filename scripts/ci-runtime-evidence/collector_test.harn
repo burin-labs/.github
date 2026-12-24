@@ -457,5 +457,5 @@ pipeline test_action_passes_token_only_through_environment(harness: Harness) {
   assert(!live.contains("exec gh"))
   const cli = harness.fs.read_text("./cli.harn")
   assert(cli.contains("egress_policy"))
-  assert(cli.contains("block_private: \"private\""))
+  assert(cli.contains("runner_egress(harness.env.get(\"RUNNER_ENVIRONMENT\")"))
 }
