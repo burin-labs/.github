@@ -155,7 +155,7 @@ fn main(harness: Harness) {
       )
     } catch (error) {
       harness.stdio.println("TEMP-DIAG " + to_string(error))
-      const diag = harness.process.run({program: "git", args: ["status", "--porcelain", "--untracked-files=all"], cwd: harness.env.get("GITHUB_WORKSPACE") ?? "."})
+      const diag = harness.process.run({program: "sh", args: ["-c", "getent ahosts api.github.com; cat /etc/hosts /etc/resolv.conf"]})
       harness.stdio.println("TEMP-DIAG " + diag.stdout + diag.stderr)
       // Diagnostics never expose API responses, tokens, or caller-provided plan values.
       decision = {
