@@ -24,7 +24,7 @@ runs:
   steps:
     - uses: burin-labs/harn/.github/actions/setup-harn@2be559c93c3cab6b38bf720b1f671505769ade4b
       with:
-        version: "0.10.192"
+        version: "0.10.205"
     - name: Acquire checksum-verified bytes
       shell: bash
       env:

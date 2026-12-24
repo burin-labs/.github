@@ -27,7 +27,7 @@ inputs:
   harn-version:
     description: Exact released Harn runtime for the shared typed policy contract.
     required: false
-    default: "0.10.155"
+    default: "0.10.205"
 
 outputs:
   evidence-repository:

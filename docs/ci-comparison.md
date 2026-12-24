@@ -24,5 +24,5 @@ The action reads local Git history and makes no network request. Missing refs,
 unrelated histories, and multiple merge bases fail before publishing outputs.
 It does not decide which jobs run or which branch owns integration.
 
-`head-ref` defaults to `HEAD`. `harn-version` defaults to `0.10.174`.
+`head-ref` defaults to `HEAD`. `harn-version` defaults to `0.10.205`.
 Set `skip-harn-setup: "true"` when that runtime is already on PATH.

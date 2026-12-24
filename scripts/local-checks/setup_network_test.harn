@@ -65,7 +65,7 @@ pipeline test_asset_runtime_is_confined_to_the_asset_job(harness: Harness) {
     for item in flow.jobs[name]?.steps ?? [] {
       const reference = to_string(item?.uses ?? "")
       if reference.starts_with("burin-labs/harn/.github/actions/setup-harn@")
-        && item?.with?.version == "0.10.192" {
+        && item?.with?.version == "0.10.205" {
         measured = measured + 1
         assert_eq(
           name,

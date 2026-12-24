@@ -8,7 +8,7 @@ inputs:
   harn-version:
     description: Published runtime used by the configuration checker
     required: false
-    default: "0.10.170"
+    default: "0.10.205"
   skip-harn-setup:
     description: Reuse an already installed compatible Harn runtime
     required: false

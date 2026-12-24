@@ -12,7 +12,7 @@ inputs:
   harn-version:
     description: Exact released Harn runtime.
     required: false
-    default: "0.10.174"
+    default: "0.10.205"
   skip-harn-setup:
     description: Use the Harn already on PATH.
     required: false

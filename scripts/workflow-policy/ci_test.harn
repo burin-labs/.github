@@ -186,7 +186,7 @@ pipeline test_observer_retains_coverage_and_read_only_permissions(harness: Harne
   const run = step(job.steps, "Observe full CI runs").run
   assert(run.contains("harn run --no-sandbox scripts/ci-latency/observer-cli.harn --"))
   assert(run.contains("exit \"$observer_status\""))
-  assert_eq(step(job.steps, "Install Harn")["with"].version, "0.10.159")
+  assert_eq(step(job.steps, "Install Harn")["with"].version, "0.10.205")
   const engine = step(job.steps, "Check out the Harn measurement engine")["with"]
   assert_eq(engine.repository, "burin-labs/harn")
   assert(regex_match("^[0-9a-f]{40}$", engine.ref))
@@ -216,7 +216,7 @@ pipeline test_ci_preserves_lint_title_and_owner_tests(harness: Harness) {
   )
   const local_steps = workflow(harness, "ci").jobs["local-check-contract"].steps
   assert_eq(step(local_steps, "Test CI job proof reuse").run, "harn test scripts/ci-job-proof")
-  assert_eq(step(local_steps, "Set up the CI job proof runtime")["with"].version, "0.10.159")
+  assert_eq(step(local_steps, "Set up the CI job proof runtime")["with"].version, "0.10.205")
   const title = step(steps, "Check PR title and description")
   assert_eq(title.uses, "./.github/actions/pr-title-check")
   assert(title["if"].contains("github.event_name == 'pull_request'"))
