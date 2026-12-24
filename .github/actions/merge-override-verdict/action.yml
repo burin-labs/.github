@@ -21,7 +21,7 @@ runs:
     - name: Set up exact Harn release
       uses: burin-labs/harn/.github/actions/setup-harn@2be559c93c3cab6b38bf720b1f671505769ade4b # bounded release-asset retries
       with:
-        version: 0.10.133
+        version: 0.10.205
 
     - name: Read the merge override verdict
       id: verdict

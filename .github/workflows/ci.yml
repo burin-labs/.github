@@ -26,7 +26,7 @@ jobs:
       - name: Install the Smart Ship runtime
         uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46 # supports compressed release archives
         with:
-          version: "0.10.200"
+          version: "0.10.205"
       - name: Check and test the landing gate
         working-directory: scripts/smart-ship
         run: |
@@ -48,7 +48,7 @@ jobs:
       - name: Run the shared action
         uses: ./.github/actions/local-workflow-checks
         with:
-          harn-version: 0.10.133
+          harn-version: 0.10.205
           workflow: .github/fixtures/local-workflow-checks/workflow.yml
           policy: .github/fixtures/local-workflow-checks/policy.json
       - name: Check the Harn package and controls
@@ -65,7 +65,7 @@ jobs:
       - name: Set up the runtime evidence consumer's Harn version
         uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46
         with:
-          version: "0.10.177"
+          version: "0.10.205"
       - name: Test runtime evidence on the consumer runtime
         run: harn test scripts/ci-runtime-evidence
       # bump-consumer-pins.yml runs this release.
@@ -76,7 +76,7 @@ jobs:
       - name: Set up the CI job proof runtime
         uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46
         with:
-          version: "0.10.159"
+          version: "0.10.205"
       - name: Test CI job proof reuse
         run: harn test scripts/ci-job-proof
       # Dogfooding: the same action product repositories call, on the Harn
@@ -179,7 +179,7 @@ jobs:
           persist-credentials: false
       - uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46
         with:
-          version: "0.10.192"
+          version: "0.10.205"
       - name: Exercise the release asset action
         uses: ./.github/actions/download-release-asset
         with:
@@ -272,7 +272,7 @@ jobs:
       - name: Set up checker test runtime
         uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46
         with:
-          version: "0.10.170"
+          version: "0.10.205"
       - name: Test Dependabot configuration owner
         run: harn test scripts/dependabot-config
       - name: Test Dependabot waiver owner

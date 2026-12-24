@@ -157,7 +157,7 @@ jobs:
       - name: Set up exact Harn release
         uses: burin-labs/harn/.github/actions/setup-harn@fd9fef807af36492163c14f8e969e7669ea01c46 # bounded release-asset retries
         with:
-          version: 0.10.133
+          version: 0.10.205
 
       - name: Check out the immutable consumer reader
         if: (inputs.original-consumer-context != '' || inputs.consumer-repair != '' || inputs.standalone-harn) && github.repository == 'burin-labs/harn'

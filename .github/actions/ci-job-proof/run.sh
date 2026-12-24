@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export RUNNER_ENVIRONMENT="${RUNNER_ENVIRONMENT:-}"
 
 export CI_JOB_PROOF_CHECKPOINT_ENROLLMENT="${CI_JOB_PROOF_CHECKPOINT_ENROLLMENT:-}"
 export CI_JOB_PROOF_UNIVERSE="${CI_JOB_PROOF_UNIVERSE:-}"
@@ -25,6 +26,7 @@ trap 'rm -f -- "$staged_output"; rmdir -- "$staged_directory"' EXIT
 GITHUB_OUTPUT="$staged_output" harn run \
   --standalone \
   --allow-process-network \
+  --grant runner_environment=env:RUNNER_ENVIRONMENT,expose=RUNNER_ENVIRONMENT \
   --grant token=env:GH_TOKEN,expose=GH_TOKEN \
   --grant event=env:CI_JOB_PROOF_EVENT,expose=CI_JOB_PROOF_EVENT \
   --grant checkpoint_enrollment=env:CI_JOB_PROOF_CHECKPOINT_ENROLLMENT,expose=CI_JOB_PROOF_CHECKPOINT_ENROLLMENT \

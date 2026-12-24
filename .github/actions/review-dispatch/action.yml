@@ -20,7 +20,7 @@ runs:
     - name: Set up Harn
       uses: burin-labs/harn/.github/actions/setup-harn@2be559c93c3cab6b38bf720b1f671505769ade4b
       with:
-        version: 0.10.133
+        version: 0.10.205
     - name: Validate the requested repository before minting a token
       id: target
       shell: bash

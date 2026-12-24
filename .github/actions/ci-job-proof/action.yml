@@ -121,7 +121,7 @@ runs:
       if: inputs.skip-harn-setup != 'true'
       uses: burin-labs/harn/.github/actions/setup-harn@2be559c93c3cab6b38bf720b1f671505769ade4b
       with:
-        version: "0.10.159"
+        version: "0.10.205"
     - name: Resolve CI job proof reuse
       id: resolve
       shell: bash

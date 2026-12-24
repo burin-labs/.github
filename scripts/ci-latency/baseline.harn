@@ -157,7 +157,7 @@ fn window(policy: SamplingPolicy, runs: list<Run>, writer: BaselineFormat) -> li
   // Preserve both contracts until their callers deliberately migrate formats.
   let selected: list<Run> = runs
   if writer == "shared-v2" {
-    selected = runs.sort_by(fn(run) { return [date_parse(run.started_at), run.id] }).reversed()
+    selected = runs.sorted_by(fn(run) { return [date_parse(run.started_at), run.id] }).reversed()
   }
   selected = selected.take(policy.slo.window_samples)
   if len(selected) < policy.slo.min_samples {

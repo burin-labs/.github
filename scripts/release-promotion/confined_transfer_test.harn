@@ -18,7 +18,7 @@ pipeline test_production_launcher_allocates_binary_captures_inside_its_existing_
       const real = trim(command_run(harness.tools, ["which", "harn"]).stdout)
       require real.starts_with("/"), "the installed pinned Harn must be identified"
       const version = command_run(harness.tools, [real, "version", "--json"])
-      require version.success && json_parse(version.stdout).data.version == "0.10.133",
+      require version.success && json_parse(version.stdout).data.version == "0.10.205",
         "the restricted-launcher regression requires the production-pinned runtime"
       const outside_result = command_run(
         harness.tools,

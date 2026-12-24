@@ -1,0 +1,10 @@
+/**
+ * GitHub-hosted runners can send DNS through a local egress proxy, so a public
+ * host resolves to a loopback address. Admit loopback there and nowhere else:
+ * self-hosted machines run unrelated local services. Every other private,
+ * link-local, and metadata address stays refused.
+ */
+pub fn runner_egress(runner_environment: string?, policy: dict) -> dict {
+  const hosted = runner_environment == "github-hosted"
+  return policy + {block_private: "private", allow_loopback: hosted}
+}

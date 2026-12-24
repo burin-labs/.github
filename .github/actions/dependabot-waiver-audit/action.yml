@@ -13,7 +13,7 @@ inputs:
     default: "false"
   harn-version:
     description: Published runtime used by the audit
-    default: "0.10.170"
+    default: "0.10.205"
 
 runs:
   using: composite

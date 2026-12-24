@@ -19,7 +19,7 @@ jobs:
         include:
           - fixture: valid
             runtime: explicit-version
-            version: 0.10.135
+            version: 0.10.205
             expected: success
           - fixture: valid
             runtime: version-file
@@ -27,15 +27,15 @@ jobs:
             expected: success
           - fixture: invalid-config
             runtime: explicit-version
-            version: 0.10.135
+            version: 0.10.205
             expected: failure
           - fixture: unformatted
             runtime: explicit-version
-            version: 0.10.135
+            version: 0.10.205
             expected: failure
           - fixture: empty-scan
             runtime: explicit-version
-            version: 0.10.135
+            version: 0.10.205
             expected: failure
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

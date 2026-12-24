@@ -1,0 +1,33 @@
+import { runner_egress } from "../runner-egress.harn"
+
+/**
+ * The guard's own verdict for one address: "blocked", or "admitted" when it let the request try.
+ */
+fn verdict(net: HarnessNet, url: string) -> string {
+  try {
+    net.get(url, {timeout_ms: 1000, retries: 0})
+  } catch (error) {
+    if error?.type == "EgressBlocked" {
+      return "blocked"
+    }
+  }
+  return "admitted"
+}
+
+fn assert_private_refused(net: HarnessNet) {
+  for host in ["169.254.169.254", "10.0.0.1", "192.168.0.1", "[fd00::1]"] {
+    assert_eq(verdict(net, "http://" + host + ":9/"), "blocked", host + " must stay refused")
+  }
+}
+
+pipeline test_hosted_runner_admits_only_loopback(harness: Harness) {
+  harness.net.egress_policy(runner_egress("github-hosted", {default: "allow"}))
+  assert_eq(verdict(harness.net, "http://127.0.0.2:9/"), "admitted")
+  assert_private_refused(harness.net)
+}
+
+pipeline test_self_hosted_runner_refuses_loopback(harness: Harness) {
+  harness.net.egress_policy(runner_egress("self-hosted", {default: "allow"}))
+  assert_eq(verdict(harness.net, "http://127.0.0.2:9/"), "blocked")
+  assert_private_refused(harness.net)
+}

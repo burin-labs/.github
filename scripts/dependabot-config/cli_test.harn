@@ -50,7 +50,7 @@ pipeline test_action_installs_the_runtime_and_invokes_the_only_owner(harness: Ha
   const action = yaml_parse(
     harness.fs.read_text(path_join(root, ".github/actions/check-dependabot-config/action.yml")),
   )
-  assert_eq(action.inputs["harn-version"].default, "0.10.170")
+  assert_eq(action.inputs["harn-version"].default, "0.10.205")
   assert(
     action.runs.steps.any(
       { step ->
