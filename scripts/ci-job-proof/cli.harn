@@ -153,10 +153,7 @@ fn main(harness: Harness) {
         universe_identities(identities(json_parse(raw)), universe),
         universe,
       )
-    } catch (error) {
-      harness.stdio.println("TEMP-DIAG " + to_string(error))
-      const diag = harness.process.run({program: "sh", args: ["-c", "for h in api.github.com github.com example.com; do for n in 127.0.0.100 127.0.0.53 168.63.129.16; do echo $h @$n: $(dig +short +time=3 +tries=1 @$n $h A 2>&1 | tr '\\n' ' '); done; done; echo RUNNER_ENVIRONMENT=$RUNNER_ENVIRONMENT"]})
-      harness.stdio.println("TEMP-DIAG " + diag.stdout + diag.stderr)
+    } catch (_error) {
       // Diagnostics never expose API responses, tokens, or caller-provided plan values.
       decision = {
         discovery: {
