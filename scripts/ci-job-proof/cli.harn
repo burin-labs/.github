@@ -153,7 +153,10 @@ fn main(harness: Harness) {
         universe_identities(identities(json_parse(raw)), universe),
         universe,
       )
-    } catch (_error) {
+    } catch (error) {
+      harness.stdio.println("TEMP-DIAG " + to_string(error))
+      const diag = harness.process.run({program: "git", args: ["status", "--porcelain", "--untracked-files=all"], cwd: harness.env.get("GITHUB_WORKSPACE") ?? "."})
+      harness.stdio.println("TEMP-DIAG " + diag.stdout + diag.stderr)
       // Diagnostics never expose API responses, tokens, or caller-provided plan values.
       decision = {
         discovery: {
