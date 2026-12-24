@@ -91,6 +91,46 @@ jobs:
           harn run --grant output=env:GITHUB_OUTPUT,expose=GITHUB_OUTPUT
           --write-root "$RUNNER_TEMP" --read-only-root "$GITHUB_WORKSPACE"
           scripts/ci-job-proof/smoke.harn -- identity "$GITHUB_WORKSPACE"
+      - name: TEMP force the DNS redirect
+        run: |
+          echo "TEMP-DNS natural: $(getent ahostsv4 api.github.com | head -1)"
+          real="$(dig +short api.github.com A @168.63.129.16 | tail -1)"
+          echo "TEMP-DNS direct: $real"
+          case "$real" in 127.*|"") real=140.82.112.6 ;; esac
+          cat > "$RUNNER_TEMP/fwd.py" <<PY
+          import socket, threading
+          def pump(a, b):
+              try:
+                  while (d := a.recv(65536)): b.sendall(d)
+              except OSError: pass
+              try: b.shutdown(socket.SHUT_WR)
+              except OSError: pass
+          l = socket.create_server(("127.0.0.2", 443))
+          while True:
+              c, _ = l.accept()
+              u = socket.create_connection(("$real", 443))
+              for x, y in ((c, u), (u, c)): threading.Thread(target=pump, args=(x, y), daemon=True).start()
+          PY
+          sudo nohup python3 "$RUNNER_TEMP/fwd.py" > "$RUNNER_TEMP/fwd.log" 2>&1 &
+          sleep 2
+          echo "127.0.0.2 api.github.com" | sudo tee -a /etc/hosts
+          echo "TEMP-DNS forced: $(getent ahostsv4 api.github.com | head -1)"
+          mkdir -p "$RUNNER_TEMP/p/x"; cp scripts/runner-egress.harn "$RUNNER_TEMP/p/"
+          cat > "$RUNNER_TEMP/p/x/p.harn" <<'H'
+          import { runner_egress } from "../runner-egress.harn"
+          fn main(harness: Harness) {
+            harness.net.egress_policy(runner_egress(argv[0], {default: "allow"}))
+            try {
+              const r = harness.net.get("https://api.github.com/zen", {headers: {"User-Agent": "probe"}})
+              harness.stdio.println("TEMP-PROBE " + argv[0] + " status " + to_string(r.status))
+            } catch (e) {
+              harness.stdio.println("TEMP-PROBE " + argv[0] + " " + to_string(e))
+            }
+          }
+          H
+          for mode in self-hosted github-hosted; do
+            harn run --standalone --allow-process-network --read-only-root "$RUNNER_TEMP/p" "$RUNNER_TEMP/p/x/p.harn" -- "$mode" || true
+          done
       - name: Register actual CI checkout
         id: proof-source
         uses: ./.github/actions/ci-job-proof
