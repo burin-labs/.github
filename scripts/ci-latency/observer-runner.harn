@@ -122,7 +122,7 @@ pub fn probe_full_success(adapters: ObserverAdapters, policy: Policy) -> Freshne
           && date_parse(run.created_at) >= date_parse(policy.topology_epoch)
       },
     )
-      .sort_by(fn(run) { return [date_parse(run.created_at), run.id] })
+      .sorted_by(fn(run) { return [date_parse(run.created_at), run.id] })
       .reversed()
     probe = probe
       + {

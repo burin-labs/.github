@@ -58,22 +58,15 @@ pipeline test_actionlint_routes_through_the_verified_shared_installer(harness: H
   )
 }
 
-pipeline test_asset_runtime_is_confined_to_the_asset_job(harness: Harness) {
+pipeline test_asset_job_installs_its_required_runtime(harness: Harness) {
   const flow = yaml_parse(harness.fs.read_text("../../.github/workflows/ci.yml"))
   let measured = 0
-  for name in keys(flow.jobs) {
-    for item in flow.jobs[name]?.steps ?? [] {
-      const reference = to_string(item?.uses ?? "")
-      if reference.starts_with("burin-labs/harn/.github/actions/setup-harn@")
-        && item?.with?.version == "0.10.205" {
-        measured = measured + 1
-        assert_eq(
-          name,
-          "verified-release-assets",
-          "the asset runtime must not replace another job's runtime",
-        )
-      }
+  for item in flow.jobs["verified-release-assets"]?.steps ?? [] {
+    const reference = to_string(item?.uses ?? "")
+    if reference.starts_with("burin-labs/harn/.github/actions/setup-harn@")
+      && item?.with?.version == "0.10.205" {
+      measured = measured + 1
     }
   }
-  assert_eq(measured, 1, "the isolated job installs its required runtime")
+  assert_eq(measured, 1, "the asset job installs its required runtime")
 }

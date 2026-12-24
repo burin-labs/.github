@@ -85,7 +85,7 @@ fn measurement(raw: unknown, policy: Policy) -> Measurement {
 }
 
 pub fn newest_run(runs: list<ObservedRun>) -> ObservedRun? {
-  return runs.sort_by(fn(run) { return [date_parse(run.created_at), run.id] }).reversed()[0]
+  return runs.sorted_by(fn(run) { return [date_parse(run.created_at), run.id] }).reversed()[0]
 }
 
 fn target_debt(current: Window, policy: Policy) -> list<dict> {
