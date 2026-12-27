@@ -23,3 +23,6 @@ updates:
     # Keep this list last so projections can append repository-owned ignores.
     ignore:
       - dependency-name: "burin-labs/harn/.github/workflows/bump-harn.yml"
+    # Security updates only: a limit of 0 turns the scheduled version updates off.
+    # Security updates ignore this limit and still open pull requests.
+    open-pull-requests-limit: 0
