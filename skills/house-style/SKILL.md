@@ -1,7 +1,7 @@
 ---
 name: house-style
 short: Write Burin Labs documentation to house style.
-description: Write or review documentation pages, README material, help-center articles, migration notes, and changelog entries in burin-code, harn, or harn-cloud. Applies house rules for reading level, Diátaxis mode, voice, headings, claims, and generated pages.
+description: Write or review documentation pages, README material, help-center articles, migration notes, and changelog entries in burin or harn. Applies house rules for reading level, Diátaxis mode, voice, headings, claims, and generated pages.
 metadata:
   short-description: Write Burin Labs documentation to house style.
 ---
@@ -10,7 +10,7 @@ metadata:
 
 Rules only. The reasoning, the per-repository paths, and the worked examples
 live in the canonical page:
-[burin-code `docs/style-guide.md`](https://github.com/burin-labs/burin-code/blob/main/docs/style-guide.md).
+[Burin `docs/style-guide.md`](https://github.com/burin-labs/burin/blob/main/docs/style-guide.md).
 Read that when a rule surprises you. Do not restate it here.
 
 For Harn-specific authoring, also load `harn-docs` (`harn skill get harn-docs
@@ -27,7 +27,7 @@ For Harn-specific authoring, also load `harn-docs` (`harn skill get harn-docs
 
 - Target Flesch-Kincaid grade 9 or below.
 - Measure it, per page, before you ship:
-  `./scripts/harnw run scripts/reading-level.harn -- --max 9 <page>` in burin-code.
+  `./scripts/harnw run scripts/reading-level.harn -- --max 9 <page>` in burin.
 - One idea per sentence. Cut a clause before you shorten a word.
 - A good score does not prove a readable page. Check that every product noun is
   defined before it is used.

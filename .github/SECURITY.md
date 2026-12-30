@@ -23,14 +23,11 @@ Do not open a public issue or pull request for a suspected vulnerability, and
 do not include live credentials in the report — describe the exposure and its
 location instead.
 
-## Response window
+## What to expect
 
-We aim to:
-
-- acknowledge new reports within **2 business days**
-- triage and confirm (or dispute) within **5 business days**
-- ship a fix or mitigation within **30 days** for confirmed issues, faster for
-  actively-exploited or supply-chain bugs
+These are free, open-source projects with one maintainer, so responses are best
+effort. Actively exploited and supply-chain bugs come first. If you hear nothing
+after two weeks, send a follow-up to the same address.
 
 ## Scope
 
@@ -49,6 +46,6 @@ Security tab first; what you find there supersedes this section.
 
 ## Coordinated disclosure
 
-We support coordinated disclosure. Please give us the response window above
-before publishing details. We will credit reporters in the release notes for
+We support coordinated disclosure. Please allow 30 days for a fix before
+publishing details. We will credit reporters in the release notes for
 the fix unless asked otherwise.
