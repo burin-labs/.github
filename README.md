@@ -409,8 +409,8 @@ Dependabot was merely the loudest writer. `burin-example-ruby` took 63 Dependabo
 pull requests, and 28 of the 39 commits on its `main` since 2026-05-01 were
 dependency bumps. A human fixing a typo is the same hazard, smaller.
 
-Pinning fixture revisions at the consumer is the durable fix and is tracked in
-`burin-labs/burin-code#6935`. Everything below is a stopgap with an explicit
+Pinning fixture revisions at the consumer is the durable fix and has not been
+built. Everything below is a stopgap with an explicit
 expiry, not the design.
 
 ### Interim posture
@@ -433,7 +433,7 @@ as `not_used`.
 
 ### Exit condition
 
-Once `burin-code#6935` lands and fixture revisions are pinned at the consumer,
+Once fixture revisions are pinned at the consumer,
 reproducibility no longer depends on freezing these repositories, and **security
 updates should be turned back on**:
 
@@ -453,7 +453,7 @@ Version updates stay off either way.
 New fixtures are born quiet: the organization's
 `dependabot_security_updates_enabled_for_new_repositories` and
 `dependabot_alerts_enabled_for_new_repositories` defaults are both off. That is
-the current default, not the target one; a fixture created after #6935 should be
+the current default, not the target one; a fixture created after that should be
 given security-only Dependabot deliberately.
 
 Every fixture carries the topics `eval-fixture` and `no-dependabot`, which make
@@ -968,7 +968,7 @@ is blocked with nothing to look at.
   family membership stays in Harn.
 - Repositories carrying the `eval-fixture` topic are **excluded** from the
   projection permanently, and from the automated-security-fix posture only until
-  `burin-code#6935` pins fixture revisions at the consumer. See *Eval fixture
+  the consumer pins fixture revisions. See *Eval fixture
   repositories* for why, the exit condition, and the audit command.
 
 ```yaml
@@ -1082,5 +1082,5 @@ frontmatter) rather than inventing a second shape.
 - [`skills/house-style`](skills/README.md) is the documentation style contract
   for every page we publish. It states rules only; the rationale and the
   per-repository paths live in
-  [burin-code `docs/style-guide.md`](https://github.com/burin-labs/burin-code/blob/main/docs/style-guide.md),
+  [Burin `docs/style-guide.md`](https://github.com/burin-labs/burin/blob/main/docs/style-guide.md),
   which the skill links to.
