@@ -279,8 +279,8 @@ pipeline test_observed_baseline_removal_loosened_metrics_and_topology_reset() {
   )
 }
 
-pipeline test_real_consumers_are_valid_policy_contracts(harness: Harness) {
-  for name in ["burin-4854778", "harn-773f11e"] {
+pipeline test_consumer_fixtures_are_valid_policy_contracts(harness: Harness) {
+  for name in ["synthetic-job-timings", "harn-773f11e"] {
     const raw = json_parse(
       harness.fs.read_text("../../.github/fixtures/ci-latency-policy/" + name + ".json"),
     )

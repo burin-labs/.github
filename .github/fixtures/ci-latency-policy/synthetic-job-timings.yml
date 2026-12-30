@@ -1,0 +1,51 @@
+# Synthetic workflow for the per-job timing baseline; pairs with the JSON beside it.
+name: CI
+on:
+  pull_request:
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      docs: ${{ steps.filter.outputs.docs }}
+    steps:
+      - id: filter
+        run: echo "docs=true" >> "$GITHUB_OUTPUT"
+  build:
+    name: Build
+    needs: changes
+    runs-on: ubuntu-latest
+    steps:
+      - run: make build
+  test:
+    name: Test (${{ matrix.shard }}/2)
+    needs: [changes, build]
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        shard: [1, 2]
+    steps:
+      - run: make test SHARD=${{ matrix.shard }}
+  docs:
+    name: Docs
+    needs: changes
+    if: needs.changes.outputs.docs == 'true'
+    uses: ./.github/workflows/docs.yml
+  notify:
+    name: Not required by the aggregate
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo done
+  ci-status:
+    name: CI status
+    if: always()
+    needs:
+      - changes
+      - build
+      - test
+      - docs
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "$RESULTS"
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}

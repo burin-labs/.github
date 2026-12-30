@@ -6,8 +6,8 @@ fn policy(fs: HarnessFs, name: string) -> Policy {
   return decode(raw)
 }
 
-pipeline test_real_burin_writer_and_measured_jobs_reproduce(harness: Harness) {
-  const current = policy(harness.fs, "burin-4854778")
+pipeline test_per_job_writer_and_measured_jobs_reproduce(harness: Harness) {
+  const current = policy(harness.fs, "synthetic-job-timings")
   const limits = validate(current, current.observed_baseline)
   assert_eq(limits.baseline_p90_ms, current.observed_baseline.wall.p90_ms)
   assert(len(current.observed_baseline.job_runs) > 0)
@@ -26,7 +26,7 @@ pipeline test_real_generic_harn_writer_reproduces(harness: Harness) {
 }
 
 pipeline test_wrong_writer_and_missing_evidence_are_refused(harness: Harness) {
-  const current = policy(harness.fs, "burin-4854778")
+  const current = policy(harness.fs, "synthetic-job-timings")
   let wrong = current.observed_baseline
   wrong.generator = "unrelated-baseline-v1"
   assert(

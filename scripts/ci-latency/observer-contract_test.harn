@@ -36,7 +36,7 @@ fn classify(value: dict, policy: Policy) -> dict {
 }
 
 pipeline test_production_writer_contracts_reach_observer_without_schema_error(harness: Harness) {
-  for name in ["harn-773f11e", "burin-4854778"] {
+  for name in ["harn-773f11e", "synthetic-job-timings"] {
     const current = policy(harness.fs, name)
     const receipt = classify(report(current), current)
     assert_eq(receipt.status, "pass")
