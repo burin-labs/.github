@@ -161,8 +161,8 @@ test("actual action binds a signed historical origin while preserving caller and
   }, sourcePolicy);
 });
 
-test("actual sandboxed action accepts both immutable production writer contracts and refuses a forged writer", async () => {
-  for (const name of ["burin-4854778", "harn-773f11e"]) {
+test("actual sandboxed action accepts both production writer contracts and refuses a forged writer", async () => {
+  for (const name of ["synthetic-job-timings", "harn-773f11e"]) {
     const sample = JSON.parse(await readFile(join(action, "../../fixtures/ci-latency-policy", `${name}.json`), "utf8"));
     const workflow = await readFile(join(action, "../../fixtures/ci-latency-policy", `${name}.yml`), "utf8");
     await fixture(async ({ root, run }) => {

@@ -1084,3 +1084,8 @@ frontmatter) rather than inventing a second shape.
   per-repository paths live in
   [burin-code `docs/style-guide.md`](https://github.com/burin-labs/burin-code/blob/main/docs/style-guide.md),
   which the skill links to.
+
+## License
+
+Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or
+[MIT license](LICENSE-MIT), at your option.
