@@ -64,7 +64,7 @@ pipeline test_asset_job_installs_its_required_runtime(harness: Harness) {
   for item in flow.jobs["verified-release-assets"]?.steps ?? [] {
     const reference = to_string(item?.uses ?? "")
     if reference.starts_with("burin-labs/harn/.github/actions/setup-harn@")
-      && item?.with?.version == "0.10.205" {
+      && item?.with?.version == "0.10.207" {
       measured = measured + 1
     }
   }
